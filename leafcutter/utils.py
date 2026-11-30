@@ -24,7 +24,7 @@ def map_clusters_to_genes(intron_meta, exons_table):
     if gene_df.shape[0] == 0:
         return None
 
-    clu_df = gene_df.groupby('cluster')['gene_name'].apply(lambda x: ','.join(list(set(x)))).reset_index()
+    clu_df = gene_df.groupby('cluster')['gene_name'].apply(lambda x: ','.join(sorted(set(x)))).reset_index()
     clu_df.rename(columns={'gene_name': 'genes'}, inplace=True)
     return clu_df
 
