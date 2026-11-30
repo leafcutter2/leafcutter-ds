@@ -18,8 +18,9 @@ parser.add_argument("-c", "--min_coverage", default=20, type=int, help="Minimum 
 parser.add_argument("-u", "--min_unique_vals", default=10, type=int, help="Only relevant for continuous x. Require min_unique_vals unique values after filtering for samples with cluster count > min_coverage [default %(default)s]")
 parser.add_argument("-e", "--exon_file", default=None, help="File defining known exons, example in example_data/leafcutter-ds/gencode.v43.basic.annotation_exons_sample.txt.gz. Columns should be chr, start, end, strand, gene_name. Optional, only just to label the clusters.")
 parser.add_argument("--init", default="brr", help="One of One of brr (Bayesian ridge regression), rr (ridge regression), mult (multinomial logistic regression) or `0` (set to 0).")
-parser.add_argument("--timeit", default=False, type = bool, help="Whether to print out total time spent at different steps of leafcutter-ds. This is mostly for benchmarking or debugging.")
+parser.add_argument("--timeit", action="store_true", help="Print total time spent at different steps of leafcutter-ds. Mostly for benchmarking or debugging.")
 parser.add_argument("-p", "--num_threads", default=1, type=int, help="Number of threads to use  [default %(default)s]")
+parser.add_argument("--fit_status", action="store_true", help="Also write <prefix>_fit_status.txt, recording why each LBFGS fit stopped. For debugging convergence problems.")
 parser.add_argument("--dtype", default="float64", choices=["float32", "float64"], help="Floating point precision for the GLM fits. loglr is a difference of two large losses, so float32 leaves it with only 1-3 significant digits and makes it depend on the CPU architecture; float64 costs some speed and memory [default %(default)s]")
   
 
@@ -29,15 +30,7 @@ def main():
     """Parse arguments and run the analysis.
 
     Wrapped in a function and called under `if __name__ == "__main__"` because
-    `differential_splicing` uses a multiprocessing Pool. Under the `spawn` and
-    `forkserver` start methods the child rebuilds the main module by
-    re-importing this file, so anything at module level runs again in every
-    worker -- including `parse_args`, which would see the child's argv, and
-    the analysis itself, which would try to spawn its own Pool.
-
-    macOS has defaulted to `spawn` since 10.14 and CPython 3.14 moved Linux
-    from `fork` to `forkserver` (gh-84559). Under `fork` this is a no-op, so
-    one code path works everywhere.
+    `differential_splicing` uses a multiprocessing Pool. 
     """
     args = parser.parse_args()
     #args = parser.parse_args("-0 male --exon_file gencode.v43.basic.annotation_exons.txt.gz -o python_sex --timeit True Geuvadis_M_vs_F_perind_numers.counts_sample.gz sex_groups.txt".split())
@@ -62,7 +55,7 @@ def main():
     print(f"Loading counts from {args.counts_file}")
     if not pd.io.common.file_exists(args.counts_file):
         raise FileNotFoundError(f"File {args.counts_file} does not exist")
-    counts = pd.read_table(args.counts_file, sep = '\s+')
+    counts = pd.read_table(args.counts_file, sep = r'\s+')
     # Handle files with or without an index label in the header
     # If first column is non-numeric (e.g. junction IDs), use it as index
     if not pd.api.types.is_numeric_dtype(counts.iloc[:, 0]):
@@ -72,7 +65,7 @@ def main():
     print(f"Loading metadata from {args.groups_file}")
     if not pd.io.common.file_exists(args.groups_file):
         raise FileNotFoundError(f"File {args.groups_file} does not exist")
-    meta = pd.read_table(args.groups_file, header=None, sep = '\s+')
+    meta = pd.read_table(args.groups_file, header=None, sep = r'\s+')
     meta = meta.rename(dict(zip([0, 1], ["sample", "group"])), axis = 1)
 
     # Check if there are more than 2 columns in the metadata DataFrame
@@ -185,9 +178,7 @@ def main():
 
     output_prefix = args.output_prefix
 
-    # null/full_exit_status say why each LBFGS fit stopped.
-    cluster_out_cols = ['cluster', 'status', 'loglr', 'df', 'p', 'p.adjust',
-                        'null_exit_status', 'full_exit_status', 'genes']
+    cluster_out_cols = ['cluster', 'status', 'loglr', 'df', 'p', 'p.adjust', 'genes']
     # add annotations to cluster dataframe if they exist
     if 'annotation' in intron_meta.columns:
         cluster_to_annotations = intron_meta.groupby('cluster')['annotation'].agg(lambda x: ','.join(sorted(set(x))))
@@ -199,6 +190,12 @@ def main():
 
     print('Saving results...')
     cluster_table.loc[:,cluster_out_cols].to_csv(output_prefix + "_cluster_significance.txt", sep = '\t', index = False, na_rep='NA')
+
+    # Optional debugging output: why each LBFGS fit stopped (off by default)
+    if args.fit_status:
+        fit_status_cols = [c for c in ['cluster', 'status', 'null_exit_status', 'full_exit_status']
+                           if c in cluster_table.columns]
+        cluster_table.loc[:,fit_status_cols].to_csv(output_prefix + "_fit_status.txt", sep = '\t', index = False, na_rep='NA')
 
     #just rearranging junction columns for backwards compatibility
     rename_juncs = dict(zip(list(junc_table.columns), list(junc_table.columns)))
@@ -212,7 +209,7 @@ def main():
     junc_table.loc[:,['intron'] + logef_cols + psi_cols + deltapsi_cols].to_csv(output_prefix + "_effect_sizes.txt", sep = '\t', index = False, na_rep='NA')
 
     wrap_up_end = timer()
-    if args.timeit == True:
+    if args.timeit:
         print('Time to import stuff:')
         print(round((import_end - import_start), 3))
         print('Time to setup stuff:')

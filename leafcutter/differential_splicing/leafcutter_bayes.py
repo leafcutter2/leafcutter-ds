@@ -43,7 +43,7 @@ import_end = timer()
 print(f"Loading counts from {args.counts_file}")
 if not pd.io.common.file_exists(args.counts_file):
     raise FileNotFoundError(f"File {args.counts_file} does not exist")
-counts = pd.read_table(args.counts_file, sep = '\s+')
+counts = pd.read_table(args.counts_file, sep = r'\s+')
 # Handle files with or without an index label in the header
 # If first column is non-numeric (e.g. junction IDs), use it as index
 if not pd.api.types.is_numeric_dtype(counts.iloc[:, 0]):
@@ -53,7 +53,7 @@ if not pd.api.types.is_numeric_dtype(counts.iloc[:, 0]):
 print(f"Loading metadata from {args.groups_file}")
 if not pd.io.common.file_exists(args.groups_file):
     raise FileNotFoundError(f"File {args.groups_file} does not exist")
-meta = pd.read_table(args.groups_file, header=None, sep = '\s+')
+meta = pd.read_table(args.groups_file, header=None, sep = r'\s+')
 meta = meta.rename(dict(zip([0, 1], ["sample", "group"])), axis = 1)
 
 # Check if there are more than 2 columns in the metadata DataFrame
