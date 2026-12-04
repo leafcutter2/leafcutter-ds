@@ -3,6 +3,9 @@ site_description: Python implementation of the leafcutter differential splicing 
 repo_url: https://github.com/leafcutter2/leafcutter-ds
 site_url: https://leafcutter2.github.io/leafcutter-ds/
 
+markdown_extensions:
+  - attr_list
+
 theme:
   name: material
   features:
@@ -32,6 +35,3 @@ nav:
       - Visualization: tutorials/visualization.md
       - sQTL: tutorials/sQTL.md
   - Comparison: comparison.md
-  - API Reference:
-      - leafcutter.clustering: api/clustering.md
-      - leafcutter.differential_splicing: api/differential-splicing.md

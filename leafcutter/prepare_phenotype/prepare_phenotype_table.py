@@ -193,9 +193,12 @@ if __name__ == "__main__":
 
     import argparse
 
+    from leafcutter import __version__
+
     parser = argparse.ArgumentParser(
         description="Prepare phenotype table from leafcutter counts for QTL mapping with fastQTL."
     )
+    parser.add_argument("--version", action="version", version=f"leafcutter {__version__}")
     parser.add_argument("counts_file", help="Intron usage counts file (input_perind.counts.gz), output from leafcutter-cluster.")
     parser.add_argument("-p", "--pcs", dest="npcs", type=int, default=50, help="Number of PCs to output [default %(default)s]")
     parser.add_argument("--chromosome_blacklist", default="", help="File of chromosomes to exclude from analysis, one per line. If not provided, defaults to blacklisting X and Y.")

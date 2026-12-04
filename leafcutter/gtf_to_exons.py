@@ -5,9 +5,12 @@ import sys
 
 import pandas as pd
 
+from leafcutter import __version__
+
 parser = argparse.ArgumentParser(
     description="Extract exon annotations from a GTF file for use with leafcutter-ds --exon_file."
 )
+parser.add_argument("--version", action="version", version=f"leafcutter {__version__}")
 parser.add_argument("input_gtf", help="Input GTF file (plain or .gz).")
 parser.add_argument("output_file", help="Output exon table (plain or .gz).")
 

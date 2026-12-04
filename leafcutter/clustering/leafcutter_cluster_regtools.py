@@ -505,7 +505,9 @@ if __name__ == "__main__":
 
     from optparse import OptionParser
 
-    parser = OptionParser()
+    from leafcutter import __version__
+
+    parser = OptionParser(version=f"leafcutter {__version__}")
 
     parser.add_option("-j", "--juncfiles", dest="juncfiles",
                   help="text file with all junction files to be processed")
