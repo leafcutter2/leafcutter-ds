@@ -16,12 +16,14 @@
         <link rel="prev" href="../tutorials/sQTL/">
       
       
+        <link rel="next" href="../reproducibility/">
+      
       
         
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -284,18 +286,17 @@
   
   
   
-    
-    
-      <li class="md-tabs__item">
-        <a href="../api/clustering.md" class="md-tabs__link">
-          
+    <li class="md-tabs__item">
+      <a href="../reproducibility/" class="md-tabs__link">
+        
   
   
-  API Reference
+    
+  
+  Reproducibility
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -739,67 +740,15 @@
   
   
   
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    API Reference
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    API Reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
     <li class="md-nav__item">
-      <a href="../api/clustering.md" class="md-nav__link">
+      <a href="../reproducibility/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    leafcutter.clustering
+    Reproducibility
   
 
     
@@ -808,42 +757,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/differential-splicing.md" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    leafcutter.differential_splicing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -902,13 +815,13 @@
 <h1 id="an-applied-example">An applied example</h1>
 <p>We ran the same data through both python and R pipelines with the same input data.</p>
 <h3 id="the-example-data">The example data</h3>
-<p>In this case we're using <a href="https://www.nature.com/articles/nature12531">Geuvadis data</a> which are lymphoblastiod cell lines derived from donors recriuted from different populations. Within these data, we are studying splicing differences that vary across male vs. female donors accounting for the population as a confounder; for this comparison, we are only conisdering samples produced by the same lab.</p>
+<p>In this case we're using <a href="https://www.nature.com/articles/nature12531">Geuvadis data</a> which are lymphoblastoid cell lines derived from donors recruited from different populations. Within these data, we are studying splicing differences that vary across male vs. female donors accounting for the population as a confounder; for this comparison, we are only considering samples produced by the same lab.</p>
 <p>Below are a breakdown of the sample numbers and metadata.</p>
 <p><img alt="Histogram of sex and population sample counts." src="../images/Geuvadis_metadata_breakdown.png" /></p>
 <h3 id="comparison-of-p-values-produced-between-the-two-implementations">Comparison of p-values produced between the two implementations</h3>
-<p>Below are scatter plots (one standard and another zoomed in) of the FDR adjusted p-values from both implementations.</p>
-<p><img alt="A scatter plot of the -log10(FDR adjusted p-values) from both implementations" src="../images/leafcutter_pvalue_scatterplot.png" />
-<img alt="Zoomed in scatter plots of the -log10(FDR adjusted p-values) from both implementations" src="../images/leafcutter_pvalue_scatterplot_zoom.png" /></p>
+<p>Below are scatter plots standard (left) and zoomed in (right) of the FDR adjusted p-values from both implementations.</p>
+<p><img alt="A scatter plot of the -log10(FDR adjusted p-values) from both implementations" src="../images/leafcutter_pvalue_scatterplot_v2.png" width="450" />
+<img alt="Zoomed in scatter plots of the -log10(FDR adjusted p-values) from both implementations" src="../images/leafcutter_pvalue_scatterplot_zoom_v2.png" width="450" /></p>
 <p>Dotted lines indicate the x = y line and the solid lines indicate p-adjusted = 0.05.</p>
 <p>You'll notice that these are highly correlated (Pearson R = 0.968), but not identical.</p>
 <table>
@@ -923,31 +836,33 @@
 <tr>
 <td>Y</td>
 <td>Y</td>
-<td>53</td>
+<td>52</td>
 </tr>
 <tr>
 <td>N</td>
 <td>N</td>
-<td>27,700</td>
+<td>27,692</td>
 </tr>
 <tr>
 <td>Y</td>
 <td>N</td>
-<td>8</td>
+<td>9</td>
 </tr>
 <tr>
 <td>N</td>
 <td>Y</td>
-<td>26</td>
+<td>34</td>
 </tr>
 </tbody>
 </table>
 <p>It shouldn't be shocking, given the different implementations that these aren't identical; it also looks like the python version is finding slightly more exclusively significant clusters than the R version. Many of these are close to p-adjusted in 0.05.</p>
-<p><img alt="Histogram of the exclusively significant p-adjusted values from both implementations." src="../images/leafcutter_nonoverlapping_pvalue_histogram.png" /></p>
+<p><img alt="Histogram of the exclusively significant p-adjusted values from both implementations." src="../images/leafcutter_nonoverlapping_pvalue_histogram_v2.png" width="600" /></p>
 <p>Finally, there are a 6 python-only clusters that were successfully fit which were timeouts or failed initializations for the R version.</p>
 <h2 id="performance">Performance</h2>
-<p>Lastly looking at performance, the python version is modestly more CPU efficient and faster, however requires slightly more memory (for this comparison R comes in at 972 MB and the python version comes in at 1.44 GB). The memory required will vary depending on the sample size and number of variables in the model.</p>
-<p><img alt="Bar plot of CPU efficiency (left), and runtime (right) across threads for both implementations." src="../images/Performance_comparison.png" /></p>
+<p>Lastly looking at performance, the python version is modestly more CPU efficient and comparable in runtime, however requires slightly more memory (for this comparison R comes in at 972 MB and the python version comes in at 1.07 GB on a single thread on an ARM v6 CPU). The memory required will vary depending on the sample size, number of variables in the model, and the number of threads. </p>
+<p><img alt="Bar plot of CPU efficiency (left), and runtime (right) across threads for both implementations." src="../images/Performance_comparison_v2.png" width="900" /></p>
+<p>One other noteworthy thing is that the runtime does vary by ARM architecture versions. We had versions 3-6 available to test on and found that version 6 had a much better runtime on this dataset (using 4 threads). </p>
+<p><img alt="Bar plot of runtime across different ARM versions." src="../images/ARM_version_performance_comparison.png" width="400" /></p>
 <h2 id="references">References</h2>
 <ul>
 <li>Original leafcutter: <a href="https://www.nature.com/articles/s41588-017-0004-9">Li et al. 2018, Nature Genetics</a></li>
@@ -1006,7 +921,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
