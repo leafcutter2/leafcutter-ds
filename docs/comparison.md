@@ -20,7 +20,7 @@ We ran the same data through both python and R pipelines with the same input dat
 
 ### The example data
 
-In this case we're using [Geuvadis data](https://www.nature.com/articles/nature12531) which are lymphoblastiod cell lines derived from donors recriuted from different populations. Within these data, we are studying splicing differences that vary across male vs. female donors accounting for the population as a confounder; for this comparison, we are only conisdering samples produced by the same lab.
+In this case we're using [Geuvadis data](https://www.nature.com/articles/nature12531) which are lymphoblastoid cell lines derived from donors recruited from different populations. Within these data, we are studying splicing differences that vary across male vs. female donors accounting for the population as a confounder; for this comparison, we are only considering samples produced by the same lab.
 
 Below are a breakdown of the sample numbers and metadata.
 
@@ -28,10 +28,10 @@ Below are a breakdown of the sample numbers and metadata.
 
 ### Comparison of p-values produced between the two implementations
 
-Below are scatter plots (one standard and another zoomed in) of the FDR adjusted p-values from both implementations.
+Below are scatter plots standard (left) and zoomed in (right) of the FDR adjusted p-values from both implementations.
 
-![A scatter plot of the -log10(FDR adjusted p-values) from both implementations](images/leafcutter_pvalue_scatterplot.png)
-![Zoomed in scatter plots of the -log10(FDR adjusted p-values) from both implementations](images/leafcutter_pvalue_scatterplot_zoom.png)
+![A scatter plot of the -log10(FDR adjusted p-values) from both implementations](images/leafcutter_pvalue_scatterplot_v2.png){ width="450" }
+![Zoomed in scatter plots of the -log10(FDR adjusted p-values) from both implementations](images/leafcutter_pvalue_scatterplot_zoom_v2.png){ width="450" }
 
 Dotted lines indicate the x = y line and the solid lines indicate p-adjusted = 0.05.
 
@@ -39,22 +39,26 @@ You'll notice that these are highly correlated (Pearson R = 0.968), but not iden
 
 | Significant R | Significant Python | Count |
 |---------------|--------------------|-------|
-| Y | Y | 53 |
-| N | N | 27,700 |
-| Y | N | 8 |
-| N | Y | 26 |
+| Y | Y | 52 |
+| N | N | 27,692 |
+| Y | N | 9 |
+| N | Y | 34 |
 
 It shouldn't be shocking, given the different implementations that these aren't identical; it also looks like the python version is finding slightly more exclusively significant clusters than the R version. Many of these are close to p-adjusted in 0.05.
 
-![Histogram of the exclusively significant p-adjusted values from both implementations.](images/leafcutter_nonoverlapping_pvalue_histogram.png)
+![Histogram of the exclusively significant p-adjusted values from both implementations.](images/leafcutter_nonoverlapping_pvalue_histogram_v2.png){ width="600" }
 
 Finally, there are a 6 python-only clusters that were successfully fit which were timeouts or failed initializations for the R version.
 
 ## Performance
 
-Lastly looking at performance, the python version is modestly more CPU efficient and faster, however requires slightly more memory (for this comparison R comes in at 972 MB and the python version comes in at 1.44 GB). The memory required will vary depending on the sample size and number of variables in the model.
+Lastly looking at performance, the python version is modestly more CPU efficient and comparable in runtime, however requires slightly more memory (for this comparison R comes in at 972 MB and the python version comes in at 1.07 GB on a single thread on an ARM v6 CPU). The memory required will vary depending on the sample size, number of variables in the model, and the number of threads. 
 
-![Bar plot of CPU efficiency (left), and runtime (right) across threads for both implementations.](images/Performance_comparison.png)
+![Bar plot of CPU efficiency (left), and runtime (right) across threads for both implementations.](images/Performance_comparison_v2.png){ width="900" }
+
+One other noteworthy thing is that the runtime does vary by ARM architecture versions. We had versions 3-6 available to test on and found that version 6 had a much better runtime on this dataset (using 4 threads). 
+
+![Bar plot of runtime across different ARM versions.](images/ARM_version_performance_comparison.png){ width="400" }
 
 ## References
 

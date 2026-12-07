@@ -35,3 +35,4 @@ nav:
       - Visualization: tutorials/visualization.md
       - sQTL: tutorials/sQTL.md
   - Comparison: comparison.md
+  - Reproducibility: reproducibility.md
