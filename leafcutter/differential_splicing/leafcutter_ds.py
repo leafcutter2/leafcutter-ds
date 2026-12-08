@@ -204,7 +204,7 @@ def main():
     rename_juncs = dict(zip(list(junc_table.columns), list(junc_table.columns)))
     if args.baseline_group is not None:
         rename_juncs['psi_0'] = 'psi_' + args.baseline_group
-    junc_table.rename(rename_juncs, axis = 1, inplace = True)
+    junc_table = junc_table.rename(rename_juncs, axis = 1)
     logef_cols = list(junc_table.columns[junc_table.columns.str.startswith('logef_')])
     psi_cols = list(junc_table.columns[junc_table.columns.str.startswith('psi_')])
     deltapsi_cols = list(junc_table.columns[junc_table.columns.str.startswith('deltapsi_')])

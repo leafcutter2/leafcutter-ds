@@ -25,7 +25,7 @@ def map_clusters_to_genes(intron_meta, exons_table):
         return None
 
     clu_df = gene_df.groupby('cluster')['gene_name'].apply(lambda x: ','.join(sorted(set(x)))).reset_index()
-    clu_df.rename(columns={'gene_name': 'genes'}, inplace=True)
+    clu_df = clu_df.rename(columns={'gene_name': 'genes'})
     return clu_df
 
 def get_intron_meta(introns):
