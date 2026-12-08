@@ -18,6 +18,6 @@ That's why as of version 2.1.0 we've switched to float64 based computation as th
 
 ![Scatterplots of -log10(p) value on leafcutter version 2.1.0](images/ARM_version_reproducibility_correlation_zoom.png)
 
-Among replicate runs (same leafcutter-ds version and same ARM architecture version) we produced byte identical outputs. However if you want complete reproducibility, it may be important to note which ARM version you ran the data on.
+Among replicate runs (same leafcutter-ds version, python version, and same ARM architecture version) we produced byte identical outputs. However if you want complete reproducibility, it is important to note which ARM version and python verison you ran your analysis on.
 
 
